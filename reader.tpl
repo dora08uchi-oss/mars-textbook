@@ -4,6 +4,27 @@
 aside{position:fixed;top:66px;bottom:0;width:275px;background:#e8ebf4;box-shadow:1px 0 3px #26264520;font-size:15px;overflow:auto}aside div{background:#fffa99;padding:13px 16px}aside button{padding:8px 12px;font-size:18px;width:100%}aside a{display:block;width:fit-content;margin:24px;padding:3px 6px;color:#747889}aside a.active{color:#24242b}main{margin:28px 32px 100px 315px;width:min(750px,calc(100% - 345px))}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h1{font-size:40px;margin:32px 0}h2{font-size:28px;margin:0 0 43px;font-weight:600}h3{font-size:22px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 30px}.chip{font-size:15px;padding:11px 14px}i{display:inline-grid;place-items:center;border:1.5px solid;border-radius:50%;font:normal .85em Arial;width:1.25em;height:1.25em;margin-right:6px;vertical-align:2px}section{background:#fafafd;padding:22px 20px 38px;margin-bottom:30px;scroll-margin-top:82px}section>*{max-width:650px}p{margin:20px 0}img{display:block;max-width:100%;max-height:760px;margin:10px auto;cursor:zoom-in;object-fit:contain}summary,.term{cursor:pointer;border-bottom:1px dashed;display:inline;background:none;box-shadow:none;padding:0}.note,.goal{padding:30px 55px 30px 106px;border-radius:65px;background:#fcffa5;position:relative;box-shadow:0 2px 3px #27325920;margin:24px 0}.goal{background:#e7ebf4;padding:45px 68px;margin:90px 45px 0 135px;border-bottom-left-radius:0}.goal:after{content:"";position:absolute;bottom:0;left:-36px;border:19px solid transparent;border-right-color:#e7ebf4;border-bottom-color:#e7ebf4}.icon{position:absolute;left:43px;top:33px;width:32px}.goal .icon{left:-109px;top:auto;bottom:0;width:62px}
 .wrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;font-size:16px;width:100%;table-layout:fixed}td{padding:12px;background:white;border:1px solid #888c9a;vertical-align:middle;white-space:pre-line;overflow-wrap:anywhere}td img{max-height:235px}td:only-child img{max-height:530px}table.columns tr:first-child td{background:#faf695;font-weight:bold}tr td[colspan]:has(img){background:white}.compare td{background:white!important}.compare td:first-child{width:25%}.lights tr:nth-child(3n+1) td{background:var(--tone)}.lights tr:nth-child(3n) td{background:#f0f2f8;font-weight:400}.lights img{height:170px}.lights tr:nth-child(3n+2) td{text-align:center}.quiz{padding:14px;background:#ebedf4;max-width:690px;margin:30px 0 0}.quiz p:first-child{margin-top:0}.choice{display:block;padding:14px;margin:16px 0;width:fit-content;font-size:16px;cursor:pointer}.choice:has(:checked){outline:2px solid #7664de;background:#f2efff}.choice input{accent-color:#7157dc}.quiz output{display:block;padding:12px 0 0}.bad{color:#9a332c}.good{color:#136137}dialog{border:0;border-radius:14px;max-width:min(92vw,530px);padding:25px}dialog::backdrop{background:#181b3780}dialog img{max-height:80vh;cursor:zoom-out}dialog.zoom{max-width:96vw}dialog button:first-child{float:right;font-size:24px}dialog a{color:#5344ae}
 @media(max-width:960px){aside,header strong,header span{display:none}main{margin:20px auto 90px;width:min(750px,95%)}header{gap:12px}header b{font-size:20px}#search input{width:100%;min-width:0}h1{font-size:30px}h2{font-size:24px;margin-bottom:25px}section{padding:16px}body{font-size:17px}.goal,.note{padding:24px 20px 24px 52px;border-radius:30px;margin:20px 0}.goal .icon,.icon{left:10px;top:24px;width:32px}.goal:after{display:none}td{padding:7px;font-size:14px}table.wide{min-width:540px}.lights img{height:110px}header b{padding:4px}header{font-size:13px}}
+
+.retinaBox{container-type:inline-size;margin:26px 0;background:#f8f9fd}
+.retinaDiagram{position:relative;margin:0;font:2.32cqw/1.18 Arial,sans-serif;color:#202129;padding:4.4% 0 1.3% 1.2%;cursor:zoom-in}
+.retinaDiagram img{display:block;width:66.4%;max-height:none;margin:0}
+.retinaDiagram b{display:block;font:bold 2.65cqw/1.2 Arial,sans-serif;margin-bottom:.6cqw}
+.retinaDiagram .eyeName{position:absolute;left:26.3%;top:.8cqw;transform:translateX(-50%);color:#5c3dc0}
+.retinaDiagram figcaption>div{position:absolute;left:68.6%;right:1%;top:10.95cqw}
+.retinaDiagram figcaption>div+div{top:23.45cqw}
+.cones{color:#be3464}.rods{color:#226f96}
+dialog.eyeZoom{width:min(96vw,1120px);max-width:96vw;padding:12px}
+.eyeZoom .retinaBox{clear:both;margin:0}
+.eyeZoom .retinaDiagram,.eyeZoom img{cursor:zoom-out}
+@container(max-width:519px){
+.retinaDiagram{padding:8% 2% 3%;font-size:15px}
+.retinaDiagram img{width:91%}
+.retinaDiagram b{font-size:16px}
+.retinaDiagram .eyeName{left:35.5%;top:1cqw}
+.retinaDiagram figcaption{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px}
+.retinaDiagram figcaption>div{position:static}
+.retinaDiagram figcaption b:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:50%;margin-right:5px}
+}
 </style>
 <header><a href="index.html">‹ Назад</a><b>учебник</b><form id="search"><input id="query" placeholder="⚲  Поиск по учебнику" aria-label="Поиск по статьям"><span>Биология</span><button>Искать</button><div id="results"></div></form><strong>UCHi.RU</strong></header>
 <aside><div><button onclick="catalog()">☰　Открыть все статьи</button></div><div id="side" style="background:none;padding:0"></div></aside><main></main>
@@ -26,6 +47,10 @@ for(let x of a.slice(start)){if(typeof x=='string'&&/^Поп-апы/.test(x))bre
 function fmt(s){return esc(s).replace(/([А-Яа-яЁё́-]+)\s*\(поп-ап (\d+)\)/gi,(_,w,id)=>'<button class="term" onclick="show(esc(pop['+id+']))">'+w+'</button>').replace(/@(\d+)/g,(_,id)=>'<img alt="Иллюстрация к статье, '+(+id+1)+'" src="data:image/webp;base64,'+pics[id]+'">').replace(/\n/g,'<br>')}
 function note(s){return '<div class="note">'+icon+fmt(s).replace(/^(Это (?:интересно|важно)!)(?:\s|<br>)*/,'<b>$1</b><p>')+'</p></div>'}
 function table(t){
+if(n===5 && t.length===1 && t[0].length===2 && /^Сетчатка/i.test(t[0][0])){
+ const [left,right]=t[0],pic=left.match(/@\d+/),labels=right.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ if(pic && labels.length===4)return '<div class="retinaBox"><figure class="retinaDiagram" role="button" tabindex="0" aria-label="Схема сетчатки. Изменить масштаб" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" onclick="event.stopPropagation();if(modal.open){modal.close()}else{show(this.parentElement.outerHTML);modal.className=\'eyeZoom\'}"><b class="eyeName">'+esc(left.replace(pic[0],'').trim())+'</b>'+fmt(pic[0]).replace(/alt="[^"]*"/,'alt="Строение сетчатки глаза"')+'<figcaption><div><b class="cones">'+esc(labels[0])+'</b>'+esc(labels[1])+'</div><div><b class="rods">'+esc(labels[2])+'</b>'+esc(labels[3])+'</div></figcaption></figure></div>';
+}
 if(t.length===1&&t[0].length===1)return note(t[0][0]);
 let cols=Math.max(...t.map(r=>r.length)),cls=t[0][0].startsWith('●')?'lights':t.length===1?'compare':cols>1&&t[0].length===cols&&/^(Кто|Звук)$/i.test(t[0][0].trim())?'columns':'';
 return '<div class="wrap"><table class="'+cls+(cols>2?' wide':'')+'">'+t.map((r,i)=>'<tr style="--tone:'+['#b6efbe','#fff39b','#ffbaba'][Math.floor(i/3)]+'">'+r.map((s,j)=>'<td'+(r.length<cols&&j===r.length-1?' colspan="'+(cols-r.length+1)+'"':'')+'>'+fmt(s)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
