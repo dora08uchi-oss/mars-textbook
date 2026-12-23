@@ -21,20 +21,22 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
-      - name: Read five articles
+      - name: Read six articles
         env:
           DOCS: ${{ secrets.DOCS }}
+          FIRST_DOC: ${{ secrets.FIRST_DOC }}
         run: |
           test -n "$DOCS"
+          test -n "$FIRST_DOC"
           python build.py | tee result.log
-          grep -E '^[2-6] ' result.log >> "$GITHUB_STEP_SUMMARY"
-          test "$(grep -cE '^[2-6] ' result.log)" = 5
+          grep -E '^[1-6] ' result.log >> "$GITHUB_STEP_SUMMARY"
+          test "$(grep -cE '^[1-6] ' result.log)" = 6
       - name: Check and prepare site
         id: build
         run: |
           python - <<'PY'
           import json, re, pathlib
-          for i in range(2,7):
+          for i in range(1,7):
               html=pathlib.Path(f'{i}.html').read_text()
               n,a,p=json.loads(html.split('const [n,a,pics]=',1)[1].split(';\nconst titles=',1)[0])
               assert n==i and len(p)>0 and len(a)>20
@@ -47,11 +49,11 @@ jobs:
                       assert any(x.startswith('✓') for x in lines[j+1:end])
           PY
           mkdir public
-          cp index.html {2..6}.html public/
+          cp index.html {1..6}.html public/
           if ! git diff --quiet -- '*.html'; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add {2..6}.html
+            git add {1..6}.html
             git commit -m 'Refresh textbook articles from Google Docs'
             git push
             echo 'changed=true' >> "$GITHUB_OUTPUT"
