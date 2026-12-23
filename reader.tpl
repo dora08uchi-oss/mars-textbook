@@ -25,38 +25,48 @@ dialog.eyeZoom{width:min(96vw,1120px);max-width:96vw;padding:12px}
 .retinaDiagram figcaption>div{position:static}
 .retinaDiagram figcaption b:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:50%;margin-right:5px}
 }
-</style>
+.family,.petGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0;font-size:16px}.petGrid article,.family label{display:flex;flex-direction:column;gap:10px;background:white;padding:16px;border-radius:14px}.family select{margin-top:auto;padding:10px;border-radius:9px;border:1px solid #7260d9;background:white;font:inherit}.petGrid img{height:145px;object-fit:contain}.petGrid b,.family b{font-size:18px}.introGrid{grid-template-columns:repeat(3,1fr)}.introGrid article:nth-child(1){background:#e8e5ff}.introGrid article:nth-child(2){background:#fff6bd}.introGrid article:nth-child(3){background:#d8f3ec}.week{min-width:615px;text-align:center;font-size:14px}.week td{padding:10px 3px}.week td:first-child{width:110px}.week tr:first-child td{font-weight:bold}.week .parent0{background:#fce2c4}.week .parent1{background:#d1eee5}.week .parent2{background:#e4dffc}.legend span{margin-right:18px}.legend span:nth-child(1){color:#a75a11}.legend span:nth-child(2){color:#087462}.legend span:nth-child(3){color:#5949ae}@media(max-width:640px){.family,.petGrid{grid-template-columns:1fr}}.supplies{position:relative;max-width:650px;margin:18px auto}.supplies img{width:100%;margin:0;display:block}.supplies button{position:absolute;background:#ebf7ef;color:#5643b5;font:600 2.35cqw Arial;border-bottom:1px dotted;padding:0}.supplies{container-type:inline-size}.supplies button:last-child{background:#fceddd}.supplies button:hover{background:#fff9a1}</style>
 <header><a href="index.html">‹ Назад</a><b>учебник</b><form id="search"><input id="query" placeholder="⚲  Поиск по учебнику" aria-label="Поиск по статьям"><span>Биология</span><button>Искать</button><div id="results"></div></form><strong>UCHi.RU</strong></header>
 <aside><div><button onclick="catalog()">☰　Открыть все статьи</button></div><div id="side" style="background:none;padding:0"></div></aside><main></main>
 <dialog id="modal"></dialog>
 <script>
 const [n,a,pics]=ARTICLE_DATA;
-const titles=["Что нужно кошке и собаке для счастливой жизни?","Почему животные становятся бездомными и как им помочь?","Правда и мифы о питании кошек и собак","Суперспособности питомцев: зрение, слух, обоняние и вкус","Как понять питомца без слов?"];
+const titles=["Что значит быть ответственным хозяином?","Что нужно кошке и собаке для счастливой жизни?","Почему животные становятся бездомными и как им помочь?","Правда и мифы о питании кошек и собак","Суперспособности питомцев: зрение, слух, обоняние и вкус","Как понять питомца без слов?"];
 const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),modal=$('#modal');
 function show(html,zoom=false){modal.className=zoom?'zoom':'';modal.innerHTML='<button aria-label="Закрыть" onclick="modal.close()">×</button>'+html;modal.showModal()}
-const links=q=>titles.map((t,i)=>t.toLowerCase().includes(q.toLowerCase())?'<a href="'+(i+2)+'.html">'+(i+2)+'. '+esc(t)+'</a>':'').join('');
+const links=q=>titles.map((t,i)=>t.toLowerCase().includes(q.toLowerCase())?'<a href="'+(i+1)+'.html">'+(i+1)+'. '+esc(t)+'</a>':'').join('');
 function catalog(){show('<h3>Биология · Питомцы</h3>'+links(''))}
 $('#search').onsubmit=e=>{e.preventDefault();let q=$('#query').value.trim();let found=sections.map((s,i)=>q&&JSON.stringify(s).toLowerCase().includes(q.toLowerCase())?'<a href="#part'+i+'">'+esc(heads[i])+'</a>':'').join('');$('#results').innerHTML=found+links(q)||'Ничего не найдено'};
 document.addEventListener('click',e=>{if(!e.target.closest('#search')||e.target.closest('a'))$('#results').innerHTML='';if(e.target.tagName=='IMG'){if(modal.open)modal.close();else show(e.target.outerHTML,true)}});
 const icon='<svg class="icon" viewBox="0 0 60 60" stroke="#151620" stroke-width="2"><path d="M5 55L26 34" stroke-width="7"/><circle cx="38" cy="22" r="19" fill="#fff76d"/><circle cx="38" cy="22" r="14" fill="#aedbfc"/><path d="M25 22Q38 7 51 22Q38 37 25 22" fill="white"/><circle cx="38" cy="22" r="6" fill="#191922"/></svg>';
 const pop={},heads=['Вкратце'],sections=[[]],quiz=[];
 let ci=a.findIndex(x=>/^Содержание/.test(x)),gi=a.findIndex(x=>/^Целеполагание/.test(x)),start=ci+1;
-for(let x of a){if(typeof x!='string')continue;let m=x.match(/^Поп-ап (\d+):\s*(.*)/i);if(m)pop[m[1]]=m[2]}
+for(let x of a){if(typeof x!='string')continue;let m=x.match(/^Поп-ап (\d+)[:.]?\s*(.*)/i);if(m)pop[m[1]]=m[2]}
 while(start<a.length&&typeof a[start]=='string'&&!/^Лонгрид/.test(a[start])&&!heads.includes(a[start].trim()))heads.push(a[start++].replace(/^\d+\.\s*/,'').trim());
 for(let x of a.slice(start)){if(typeof x=='string'&&/^Поп-апы/.test(x))break;if(typeof x=='string'&&/^(\(тз|Лонгрид)/i.test(x))continue;if(x===heads[sections.length])sections.push([]);else sections.at(-1).push(x)}
 function fmt(s){return esc(s).replace(/([А-Яа-яЁё́-]+)\s*\(поп-ап (\d+)\)/gi,(_,w,id)=>'<button class="term" onclick="show(esc(pop['+id+']))">'+w+'</button>').replace(/@(\d+)/g,(_,id)=>'<img alt="Иллюстрация к статье, '+(+id+1)+'" src="data:image/webp;base64,'+pics[id]+'">').replace(/\n/g,'<br>')}
 function note(s){return '<div class="note">'+icon+fmt(s).replace(/^(Это (?:интересно|важно)!)(?:\s|<br>)*/,'<b>$1</b><p>')+'</p></div>'}
+function cards(items,intro=false){return '<div class="petGrid'+(intro?' introGrid':'')+'">'+items.map(s=>{let a=s.replace('линьки —','линьки (поп-ап 2) —').split('\n'),pic=/^@|^📅|^🗓/.test(a[0])?fmt(a.shift()):'';return '<article>'+pic+'<b>'+fmt(a.shift())+'</b>'+fmt(a.join('\n'))+'</article>'}).join('')+'</div>'}
+function family(arr,t){
+let id=quiz.length;quiz.push({opts:['✓',''],comments:arr.slice(-2).map(s=>s.replace(/^Комментарий к (не)?верному ответу[.:\s]*/,''))});
+return '<form class="quiz" onsubmit="return evaluatePair(this,'+id+')" onchange="this.querySelector(\'output\').textContent=\'\'"><p><b>'+fmt(arr[0])+'</b></p>'+arr.slice(1,arr.indexOf(t)).map(fmt).join('')+'<div class="family">'+[1,2].map(j=>'<label><b>'+fmt(t[0][j])+'</b><span>'+fmt(t[1][j])+'</span><select required><option value="">Выбери ответ</option><option>готова</option><option>не готова</option></select></label>').join('')+'</div><button class="primary">Проверить</button><output aria-live="polite"></output></form>'}
+function evaluatePair(form,id){let [a,b]=form.querySelectorAll('select'),o=form.querySelector('output'),ok=a.value==='готова'&&b.value==='не готова';o.className=ok?'good':'bad';o.textContent=quiz[id].comments[+!ok];return false}
 function table(t){
+if(n===1&&t[0].length===8)return '<div class="wrap"><table class="week">'+t.map(r=>'<tr>'+r.map(x=>'<td class="parent'+['Мама','Саша','Папа'].indexOf(x.split(' ')[0])+'">'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+if(n===1&&t.length>1&&t[1].length===3)return cards(t[1],true)+fmt(t.flat().filter(x=>/^@\d+$/.test(x)).join(' '));
+if(n===1&&t[0].length===4)return cards(t.flatMap(r=>[r[0]+'\n'+r[1],r[2]+'\n'+r[3]]));
+if(n===1&&t[0].length===2&&t.length<=2)return cards(t.flat());
 if(n===5 && t.length===1 && t[0].length===2 && /^Сетчатка/i.test(t[0][0])){
  const [left,right]=t[0],pic=left.match(/@\d+/),labels=right.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  if(pic && labels.length===4)return '<div class="retinaBox"><figure class="retinaDiagram" role="button" tabindex="0" aria-label="Схема сетчатки. Изменить масштаб" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" onclick="event.stopPropagation();if(modal.open){modal.close()}else{show(this.parentElement.outerHTML);modal.className=\'eyeZoom\'}"><b class="eyeName">'+esc(left.replace(pic[0],'').trim())+'</b>'+fmt(pic[0]).replace(/alt="[^"]*"/,'alt="Строение сетчатки глаза"')+'<figcaption><div><b class="cones">'+esc(labels[0])+'</b>'+esc(labels[1])+'</div><div><b class="rods">'+esc(labels[2])+'</b>'+esc(labels[3])+'</div></figcaption></figure></div>';
 }
 if(t.length===1&&t[0].length===1)return note(t[0][0]);
-let cols=Math.max(...t.map(r=>r.length)),cls=t[0][0].startsWith('●')?'lights':t.length===1?'compare':cols>1&&t[0].length===cols&&/^(Кто|Звук)$/i.test(t[0][0].trim())?'columns':'';
+let cols=Math.max(...t.map(r=>r.length)),cls=t[0][0].startsWith('●')?'lights':t.length===1?'compare':cols>1&&t[0].length===cols&&/^(Кто|Звук|Потребность)$/i.test(t[0][0].trim())?'columns':'';
 return '<div class="wrap"><table class="'+cls+(cols>2?' wide':'')+'">'+t.map((r,i)=>'<tr style="--tone:'+['#b6efbe','#fff39b','#ffbaba'][Math.floor(i/3)]+'">'+r.map((s,j)=>'<td'+(r.length<cols&&j===r.length-1?' colspan="'+(cols-r.length+1)+'"':'')+'>'+fmt(s)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
 function task(arr){
+if(n===1&&arr.some(Array.isArray))return family(arr,arr.find(Array.isArray));
 let k=arr.findIndex(x=>/^Выбери/.test(x)),opts=arr.slice(k+1,-2),id=quiz.length;quiz.push({opts,comments:arr.slice(-2).map(s=>s.replace(/^Комментарий к (не)?верному ответу[.:\s]*/,''))});
-return '<form class="quiz" onsubmit="return check(this,'+id+')" onchange="this.querySelector(\'output\').textContent=\'\'">'+arr.slice(0,k).map(x=>'<p><b>'+fmt(x)+'</b></p>').join('')+'<p>'+fmt(arr[k])+'</p>'+opts.map(s=>'<label class="choice"><input name="opt" type="'+(arr[k].includes('все')?'checkbox':'radio')+'"> '+fmt(s.replace(/^✓/,'').replace(/^[АБВ]\. /,''))+'</label>').join('')+'<button class="primary">Проверить</button><output aria-live="polite"></output></form>'}
+return '<form class="quiz" onsubmit="return check(this,'+id+')" onchange="this.querySelector(\'output\').textContent=\'\'">'+arr.slice(0,k).map(x=>'<p><b>'+fmt(x)+'</b></p>').join('')+'<p>'+fmt(arr[k])+'</p>'+opts.map(s=>'<label class="choice"><input name="opt" type="'+((opts.filter(x=>x.startsWith('✓')).length>1||arr[k].includes('все'))?'checkbox':'radio')+'"> '+fmt(s.replace(/^✓/,'').replace(/^[АБВ]\. /,''))+'</label>').join('')+'<button class="primary">Проверить</button><output aria-live="polite"></output></form>'}
 function check(form,id){let inputs=[...form.querySelectorAll('input')],q=quiz[id],ok=inputs.every((e,j)=>e.checked===q.opts[j].startsWith('✓')),o=form.querySelector('output');o.className=ok?'good':'bad';o.textContent=inputs.some(x=>x.checked)?q.comments[+!ok]:'Сначала выбери ответ.';return false}
 function blocks(items){
 let out='';
@@ -65,11 +75,14 @@ if(Array.isArray(s)){
 if(/^Причины появления/.test(s[0][0])&&/^@\d+$/.test(items[i+1]))continue;
 out+=table(s);continue}
 if(/^(Проверь себя|Интерактив:)/.test(s)){out+=task(items.slice(i+1));break}
+if(n===1&&/^@\d+$/.test(s)&&/^Изучи, что нужно/.test(items[i-1])){out+='<div class="supplies">'+fmt(s)+'<button style="left:68%;top:41%;width:19%;height:5%" onclick="show(esc(pop[1]))">Адресник</button><button style="left:55%;top:78%;width:22%;height:6%" onclick="show(esc(pop[5]))">Игрушки</button></div>';continue}
 if(/^Это (интересно|важно)!/.test(s)){out+=note(s==='Это интересно!'?s+' '+items[++i]:s);continue}
+if(n===1&&s.startsWith('●')){out+='<div class="legend">'+s.split('●').filter(Boolean).map(x=>'<span>● '+esc(x.trim())+'</span>').join('')+'</div>';continue}
+if(n===1&&(/^[1-4]\. /.test(s)||s.startsWith('Неделя заботы'))){out+='<h3>'+fmt(s.replace(/^3\.\s+Кто нас/,'4. Кто нас'))+'</h3>';continue}
 if(/^Миф \d|^Светофор|^Как кошки и собаки видят|^Почему питомцы замечают/.test(s))out+='<h3>'+fmt(s)+'</h3>';
 else out+='<p>'+fmt(s)+'</p>'}
 return out}
-sections[0]=[a[2],...a.slice(4,gi).filter((x,i,arr)=>!(Array.isArray(x)&&/^@\d+$/.test(arr[i+1])))];
+sections[0]=[a[2],...a.slice(n===1?3:4,gi).filter((x,i,arr)=>!(Array.isArray(x)&&/^@\d+$/.test(arr[i+1])))];
 const goal=a.slice(gi,ci).join(' ').replace(/^Целеполагание:?\s*/,''),title=a[0][0]+a[0].slice(1).toLowerCase();
 document.title=title+' · Учебник';
 $('#side').innerHTML=heads.map((x,i)=>'<a href="#part'+i+'">'+esc(x)+'</a>').join('');

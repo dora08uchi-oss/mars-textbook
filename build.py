@@ -39,9 +39,10 @@ def build(n,src):
  Path(str(n)+'.html').write_text(page,encoding='utf8',newline='\n')
 ids=os.getenv('DOCS','').split()
 if ids:assert len(ids)==5
-for n in range(2,7):
+first=os.getenv('FIRST_DOC','').strip()
+for n in range(1 if first or not ids else 2,7):
  if ids:
-  try:src=BytesIO(urlopen('https://docs.google.com/document/d/'+ids[n-2]+'/export?format=docx',timeout=40).read())
+  try:src=BytesIO(urlopen('https://docs.google.com/document/d/'+(first if n==1 else ids[n-2])+'/export?format=docx',timeout=40).read())
   except Exception:print('Unavailable',n);continue
  else:src=max((Path.home()/'Downloads').glob(str(n)+'. *.docx'),key=lambda p:p.stat().st_mtime)
  try:build(n,src)
